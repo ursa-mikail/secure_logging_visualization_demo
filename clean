@@ -1,0 +1,4 @@
+#!/bin/sh
+# Stops everything and deletes containers, the database volume and the images built for this project.
+cd "$(dirname "$0")" || exit 1
+docker compose down -v --rmi local --remove-orphans

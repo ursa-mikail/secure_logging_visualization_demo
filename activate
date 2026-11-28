@@ -1,0 +1,3 @@
+# Usage:  . ./activate     (then just type:  up   down   clean)
+export PATH="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd):$PATH"
+echo "ready: type  up | down | clean"

@@ -1,0 +1,31 @@
+name: yubivault
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: vault
+      POSTGRES_PASSWORD: vault
+      POSTGRES_DB: vault
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vault -d vault"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgres://vault:vault@db/vault
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped   # lets the "kill backend mid-rotation" demo recover by itself
+  frontend:
+    build: ./frontend
+    ports:
+      - "8088:80"
+    depends_on:
+      - backend
+volumes:
+  pgdata:
